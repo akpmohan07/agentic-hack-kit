@@ -12,7 +12,7 @@ Do this:
    - Test behaviour the way a user experiences it: click what a user clicks and assert what a user sees.
    - Assert the exact result written in the scenario.
    - Take a full-page screenshot at the final step: `await page.screenshot({ path: 'test-results/scenario-<n>.png', fullPage: true })`.
-3. Run `cd app && npx playwright test`. The config starts the dev server itself.
+3. Run `cd app && npx playwright test` with escalated permissions (the sandbox blocks the dev server port and the browser). The config starts the dev server itself.
 4. Never edit anything outside `app/e2e/`. Never weaken an assertion to make a test pass.
 
 Report exactly this table, with nothing else:
