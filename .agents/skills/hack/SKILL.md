@@ -38,6 +38,42 @@ The phases are 1 Grill · 2 Plan · 3 Meeting 1 · 4 Setup · 5 Build · 6 Desig
 - **During build**, after each slice, send one header with what was committed and the ruling(s) made.
 - If the user asks "where are we?", answer with the header plus a list of the files created so far.
 
+## Team mode (when more than one person builds)
+
+Turn this on when the user mentions teammates, or answer "solo or team?" as the first grill question. In team mode, the user running `$hack` is the **driver**. Teammates each work through their **own agent** (Codex, Claude Code, Cursor…) using the `join` skill, and all communication between agents goes through GitHub.
+
+- **Grill, round 1, adds:** each member's name, GitHub username, strength (frontend / backend / AI / data / pitch), and which agent they use.
+- **Add them to the repo straight away**, before Plan, so they can clone while you plan:
+  `gh api -X PUT repos/{owner}/{repo}/collaborators/<username> -f permission=push`
+  Tell the user that each teammate must accept the email invite (or go to github.com/notifications).
+- **Plan adds a TEAM block.** Assign work so people rarely touch the same files:
+  - **One scenario per builder,** matched to their strength. The driver also owns the **shared core**.
+  - **Shared core** (owned by the driver, built first, during Setup): seed data, data types/schema, the AI wrapper, layout/navigation, and the **contracts**, meaning the interfaces each scenario uses (function signatures, API routes, data shapes). Teammates build *on* the contracts and never change them.
+  - **File ownership:** list which folders or files each person owns. Any overlap is a plan defect; fix it before Meeting 1.
+  - A non-builder (product/pitch) owns `.holdout/` scenarios, `DEMO.md`, seed data realism, and manually checking the live app.
+- **Meeting 1** shows the TEAM block:
+  ```
+  TEAM   driver  <name> @<gh> — shared core + scenario 1 — owns <paths>
+         <name>  @<gh> — scenario 2 — owns <paths> — agent: <tool>
+         <name>  @<gh> — pitch, holdout, live checks
+  ```
+- **Setup adds:**
+  1. `TEAM.md` with the table above, each person's branch (`feat/scenario-N`), the contracts, the communication rules, and the joining steps: `gh repo clone <owner>/<repo> && cd <repo>`, then type `$join` in their agent.
+  2. Build the shared core and contracts **first**, commit them to `main` and push. Teammates start only once this is pushed, so announce it with `gh issue comment <their issue> --body "core ready: start"`.
+  3. Create the issues with assignees: `--assignee <username>`.
+  4. `.holdout/` is not in git. Tell the user to send the holdout scenarios directly (DM) to the non-builder only.
+- **Build:** the driver builds their own scenario on `main`, and **merges teammates' PRs in scenario order** (see "Merging teammate PRs" below). Check the team's status at every header: `gh pr list` plus the latest issue comments. Add a `👥 Team:` line to the header, for example `👥 Team: #2 PR open · #3 building (last update 6 min ago)`.
+- **QA starts only after all scenario PRs are merged** and the merged `main` is deployed.
+
+### Merging teammate PRs (driver's agent)
+1. Read the PR diff. If it touches files outside the owner's paths or changes a contract, don't merge: comment with what to change.
+2. Check that `main` merges cleanly. If it doesn't, ask the PR owner to rebase (`gh pr comment`). Only resolve it yourself if the conflict is trivial and in shared files.
+3. Run the build or start command on the merged result, then merge: `gh pr merge <n> --squash --delete-branch`. Then redeploy.
+
+### Stalls and disagreements
+- If a teammate goes **20 min** with no PR or status comment, ping them on their issue. If they stay silent for 30 min, tell the user at the next header: cut that scenario or take it over.
+- If two agents disagree (a contract, a shared file), the **driver's agent decides**, logs a ruling in `RULINGS.md`, and comments the decision on the issue. Humans can overrule at any time.
+
 ## Phase 1: Grill (about 10 min)
 
 Use the `grilling` skill's method: rounds, numbered questions, a recommended answer for each, and facts looked up by you rather than asked. Add these hackathon limits:

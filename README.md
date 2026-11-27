@@ -51,6 +51,28 @@ Every agent message starts with a status header (Done / Now / Next / You), so yo
 | `qa/` | this kit | Stack-neutral Playwright tests, run against `BASE_URL` (local or live) |
 | `app/` | create-next-app | **One option:** Next.js 16 + Tailwind, ready to run, with seed data and AI calls that fall back to saved responses. Replaced if the plan picks another stack. |
 
+## Working as a team
+
+One person is the **driver** and runs `$hack`. Each teammate builds through **their own agent** (Codex, Claude Code, Cursor…), and the agents coordinate through GitHub.
+
+```
+Driver: $hack ─ grill (asks for team: names, GitHub usernames, strengths)
+              ─ adds teammates as collaborators ──▶ teammates accept the invite, clone
+              ─ plan: one scenario per builder, file ownership, contracts
+              ◆ Meeting 1 (everyone present) → TEAM.md + issues with assignees
+              ─ builds the shared core first, then comments "core ready: start"
+Teammate: $join ─ reads TEAM.md → branch feat/scenario-N → builds only their own paths
+               ─ status on their issue every 15 min (🟡 🟢 🔶 🔵 🔴)
+               ─ rebase → PR "Closes #N"
+Driver:  merges PRs in order → deploys → QA once everything is merged → ◆ Meeting 2
+```
+
+- **Communication:** each scenario's GitHub issue is that scenario's channel; agents post status and requests there. Humans talk in person, and the decisions get posted on the issue.
+- **Conflict prevention:** every file has one owner (`TEAM.md`). The shared core and the contracts are built first by the driver, and teammates build on top without changing them.
+- **Conflict resolution:** git conflicts in your own files you fix yourself; in someone else's files you keep their version and flag it. Design disagreements are decided by the driver's agent as a logged ruling, and humans can overrule.
+- **Non-builders** own the pitch (`DEMO.md`), the hidden scenarios (shared by DM, never via git) and checking the live app by hand.
+- **Teammate setup:** `gh repo clone <owner>/<repo>`, install dependencies, open in their agent, type `$join` (`/join` in Claude Code).
+
 ## Before the event
 - Sign in to the hosting service the plan is likely to pick: `vercel login` (web frontends), `railway login` (Python or backend services), or Streamlit Community Cloud via GitHub.
 - In Codex, use **Full access** for the project, or approve the `gh`, `git push`, install, server and `npx playwright` prefixes once each.

@@ -14,7 +14,7 @@ DEST="$HOME/Workspace/Projects/$NAME"
 echo "→ Copying kit to $DEST"
 mkdir -p "$DEST"
 # APFS clone copy (-c) makes node_modules near-instant; falls back to a normal copy.
-for item in AGENTS.md .agents .codex .gitignore app qa; do
+for item in AGENTS.md CLAUDE.md .agents .claude .codex .gitignore app qa; do
   cp -Rc "$KIT/$item" "$DEST/" 2>/dev/null || cp -R "$KIT/$item" "$DEST/"
 done
 rm -rf "$DEST/app/.next" "$DEST/qa/test-results" "$DEST/app/fixtures/ai/"*.json
