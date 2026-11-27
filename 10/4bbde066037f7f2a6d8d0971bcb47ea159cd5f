@@ -1,0 +1,40 @@
+.codex/agents/qa.toml
+  s_825e504013eb13::t_0c106c27589839 2,7-8,12-13,16-21,25-27
+.agents/skills/demo/SKILL.md
+  s_825e504013eb13::t_624b1c76d32bcb 3,8,14,17-23,27,30,38-40,49,51,53,55,59-60,63
+scripts/new-project.sh
+  s_825e504013eb13::t_aae8f8768a7732 17,20
+  s_825e504013eb13::t_12f54b218bf7de 33-39,41
+README.md
+  s_825e504013eb13::t_437254f68188d6 3-4,20-21,24-39,49,51-56,60,66,71
+.agents/skills/hack/SKILL.md
+  s_825e504013eb13::t_402b36e75d68ae 3,6,10,15-16,18,26,34,36,38,49,52-65,67,72-73,75,78-85,88,91-97,99,104,106,108-109,113,115,117,119-122,124,129-130,140,142
+AGENTS.md
+  s_825e504013eb13::t_8d3ef3cf470821 3,10-12,18-27,32,37-40,43
+qa/.gitignore
+  s_825e504013eb13::t_6c26e486600ec3 1-3
+qa/e2e/smoke.spec.ts
+  s_825e504013eb13::t_55332349b137c1 3-5,8
+qa/package-lock.json
+  s_825e504013eb13::t_4b06412fe9d842 1-58
+qa/package.json
+  s_825e504013eb13::t_bd24bbab3b8cb0 1-11
+qa/playwright.config.ts
+  s_825e504013eb13::t_b4677aff9ab578 3-5,10-14
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "104bbde066037f7f2a6d8d0971bcb47ea159cd5f",
+  "prompts": {},
+  "sessions": {
+    "s_825e504013eb13": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02f9554b-8c6a-4e42-a175-178cc32ed96c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mohankumar Muthusamy <akpmohan07@gmail.com>"
+    }
+  }
+}
