@@ -1,0 +1,23 @@
+AGENTS.md
+  s_825e504013eb13::t_42f46013493f9d 26
+app/app/globals.css
+  s_825e504013eb13::t_3efb828670c9d5 11-12
+app/app/layout.tsx
+  s_825e504013eb13::t_d9a138a15f2a29 4-6,9-10,15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "d1259c606b8be2bb2cd8ca9c18e218d3a99dd269",
+  "prompts": {},
+  "sessions": {
+    "s_825e504013eb13": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02f9554b-8c6a-4e42-a175-178cc32ed96c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mohankumar Muthusamy <akpmohan07@gmail.com>"
+    }
+  }
+}
