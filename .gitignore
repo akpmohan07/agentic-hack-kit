@@ -8,4 +8,4 @@ dist/
 test-results/
 playwright-report/
 # Holdout scenarios live outside the repo on purpose
-holdout/
+.holdout/

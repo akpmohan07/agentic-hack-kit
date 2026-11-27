@@ -1,0 +1,8 @@
+# Project-scoped Codex settings. Codex may load these only once the project is trusted.
+# If gh/npm still can't reach the network, copy the [sandbox_workspace_write] block into ~/.codex/config.toml.
+
+[sandbox_workspace_write]
+network_access = true   # gh issue create, git push, npm install
+
+[agents]
+max_threads = 3         # qa plus the occasional explorer; parallel writers are not used

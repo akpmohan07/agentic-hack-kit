@@ -1,0 +1,20 @@
+{
+  "_note": "Fixed demo data. $hack reshapes this to fit the problem. No randomness, so demos and tests are repeatable.",
+  "shop": { "id": "shop_1", "name": "Liffey & Loom", "city": "Dublin", "currency": "EUR", "category": "Homeware & gifts" },
+  "products": [
+    { "id": "p1", "name": "Linen tea towel", "price": 14.5, "stock": 42 },
+    { "id": "p2", "name": "Wool throw, Atlantic blue", "price": 89.0, "stock": 6 },
+    { "id": "p3", "name": "Stoneware mug", "price": 18.0, "stock": 0 },
+    { "id": "p4", "name": "Beeswax candle", "price": 24.5, "stock": 15 }
+  ],
+  "customers": [
+    { "id": "c1", "name": "Aoife Byrne", "email": "aoife@example.ie", "orders": 7, "since": "2024-03-02" },
+    { "id": "c2", "name": "Ciarán Walsh", "email": "ciaran@example.ie", "orders": 1, "since": "2026-11-20" },
+    { "id": "c3", "name": "Niamh Kelly", "email": "niamh@example.ie", "orders": 3, "since": "2025-08-14" }
+  ],
+  "orders": [
+    { "id": "1042", "customerId": "c1", "date": "2026-11-24", "status": "delivered", "items": [{ "productId": "p2", "qty": 1 }, { "productId": "p4", "qty": 2 }], "total": 138.0 },
+    { "id": "1043", "customerId": "c2", "date": "2026-11-25", "status": "shipped", "items": [{ "productId": "p1", "qty": 2 }], "total": 29.0 },
+    { "id": "1044", "customerId": "c3", "date": "2026-11-26", "status": "processing", "items": [{ "productId": "p3", "qty": 4 }], "total": 72.0 }
+  ]
+}
