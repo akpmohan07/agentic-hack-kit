@@ -16,6 +16,26 @@ Between those two meetings you run without them. Read `AGENTS.md` first; its rul
 GRILL (≤2 rounds) → ◆ MEETING 1 → SETUP → BUILD (slice per scenario) → DESIGN → QA (≤2 fix rounds) → ◆ MEETING 2 → $demo
 ```
 
+## Always show where we are
+
+The user may be using this flow for the first time. **Start every message you send** with this header, so they never have to ask:
+
+```
+━━ $hack · <phase> (<n>/7) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Done:  <what's finished so far, short>
+▶ Now:   <what this step does, and why it matters, in one line>
+⏭ Next:  <the next step>
+🙋 You:  <exactly what you need from the user now, or "nothing — I'll keep going">
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+```
+
+The phases are 1 Grill · 2 Meeting 1 · 3 Setup · 4 Build · 5 Design · 6 QA · 7 Meeting 2.
+
+- **On the very first message**, before the header, explain the whole flow in 4 lines: what each phase does, that the user is needed only at the two meetings, and roughly how long each phase takes.
+- **At each meeting**, explain what the user is approving and why it matters. For example: "These scenarios become the hidden tests; the builder will only see the goals."
+- **During build**, after each slice, send one header with what was committed, plus any ruling made.
+- If the user asks "where are we?", answer with the header plus a list of the files created so far.
+
 ## Phase 1: Grill (about 10 min)
 
 Use the `grilling` skill's method: rounds, numbered questions, a recommended answer for each, and facts looked up by you rather than asked. Add these hackathon limits:
@@ -96,4 +116,4 @@ Next        fix <x> / cut <y> / freeze → $demo
 - The plan is so broken that every path forward is a guess.
 - The 2-hour mark is near with a scenario still failing. Ask whether to cut it or freeze.
 
-Everything else is a ruling. Don't send progress check-ins between the meetings; the commits are the progress report.
+Everything else is a ruling. Between the meetings, send the status header but don't ask questions; keep going.
