@@ -1,0 +1,19 @@
+AGENTS.md
+  s_825e504013eb13::t_efefc27172d792 34-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "833dc8b252fd4d7155d72bca81a414db092afbdf",
+  "prompts": {},
+  "sessions": {
+    "s_825e504013eb13": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02f9554b-8c6a-4e42-a175-178cc32ed96c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mohankumar Muthusamy <akpmohan07@gmail.com>"
+    }
+  }
+}
