@@ -31,5 +31,11 @@ You are building a **demo-able prototype in about 2 hours**. A working demo beat
 - Labels: only ones that already exist (`enhancement`, `bug`).
 - Never commit `.env*` (except `.env.example`) or `.holdout/`. The repo is public.
 
+## Sandbox and network (Codex)
+- `gh`, `git push` and `npm install` need network and the macOS keychain, which the sandbox blocks. Inside the sandbox `gh` falsely reports "token invalid".
+- Run those commands **with escalated permissions straight away**. Don't retry them in the sandbox, and never skip the git flow because of it.
+- When asking for approval, request a reusable prefix (`gh issue`, `gh repo`, `git push`) so the human approves once per session.
+- Everything else (`npm run build`, `npx playwright test`, `git commit`) runs inside the sandbox.
+
 ## When to stop and ask the human
 Only for: a destructive or irreversible action, a needed secret, a plan so broken that every path is a guess, or time running out with a scenario still failing.
