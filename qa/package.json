@@ -1,0 +1,11 @@
+{
+  "name": "qa",
+  "private": true,
+  "description": "Stack-neutral browser QA. Works against any web app (Next.js, Streamlit, FastAPI UI...) via BASE_URL.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

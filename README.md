@@ -1,7 +1,7 @@
 # agentic-hack-kit
 
-A template for building a demo-ready prototype at a hackathon with coding agents (Codex first).
-You give it a problem, and a contractor-style crew builds it. It stops for you twice: to approve the spec, and to judge the result.
+A template for shipping a **working, deployed app** at a hackathon with coding agents (Codex first).
+You give it a problem; the agents plan, build, deploy and test it. It stops for you twice: to approve the plan, and to judge the result.
 
 ## Use it
 
@@ -17,23 +17,26 @@ $hack <track + problem in one or two sentences>
 ## The flow
 
 ```
-GRILL (≤2 rounds) → ◆ MEETING 1 → SETUP → BUILD (slice per scenario) → DESIGN → QA (≤2 fix rounds) → ◆ MEETING 2 → $demo
-   ~10 min           you approve   3 min      ~60 min                     ~10 min   ~10 min              you judge     ~10 min
+1 GRILL → 2 PLAN → 3 ◆ MEETING 1 → 4 SETUP → 5 BUILD → 6 DESIGN → 7 QA → 8 ◆ MEETING 2 → $demo
+ ~10 min   ~10 min   you approve     ~5 min    ~50 min    ~10 min   ~10 min   you judge     ~10 min
 ```
 
-| Phase | What happens | What appears |
-|---|---|---|
-| Grill | Numbered questions, each with a recommended answer. You answer. | |
-| ◆ Meeting 1 | You approve the problem, the 3 scenarios and the skip list. | |
-| Setup | Specs, seed data, issues | `SPEC.md` (goals) · `.holdout/scenarios.md` (exact checks) · 3 GitHub issues · README "Won't build" |
-| Build | One slice per scenario, verified, committed `(Closes #N)` | Commits · `RULINGS.md` |
-| Design | `frontend-design` pass | A deliberate look, not the generic AI style |
-| QA | Fresh `qa` agent runs Playwright against the hidden scenarios | `app/e2e/scenario-N.spec.ts` · screenshots |
-| ◆ Meeting 2 | ✅/❌ per scenario, rulings. You decide: fix, cut or freeze. | |
-| `$demo` | Security check, pitch script, title screen | `DEMO.md` · `/pitch` |
+| # | Phase | What happens | Why |
+|---|---|---|---|
+| 1 | Grill | Numbered questions, each with a recommended answer. You answer. | Stops prompting before the problem is clear |
+| 2 | Plan | Demo flow (screens and click path), architecture, a stack chosen **from evidence** (stars, recent activity, downloads, licence), hosting | The problem picks the stack; reuse before building |
+| 3 | ◆ Meeting 1 | You approve the scenarios, the plan and the stack | A clear finish line, and a design you agreed to |
+| 4 | Setup | `SPEC.md` (goals and rules) · `.holdout/` (exact results) · stack scaffold · seed data · issues | The builder can't fit the code to the tests |
+| 5 | Build | One slice per scenario, verified and committed `(Closes #N)`. **Deploy after slice 1.** | Always a working app, and a live URL early |
+| 6 | Design | `frontend-design` pass | A deliberate look, not the generic AI style |
+| 7 | QA | Fresh `qa` agent runs Playwright on the local app and the live URL | The builder doesn't grade its own work |
+| 8 | ◆ Meeting 2 | ✅/❌ per scenario, local and live, plus rulings. You decide: fix, cut or freeze. | You stay the judge |
+| + | `$demo` | Security check, live URL check, pitch script, title screen | A 2-minute pitch with no slides |
 
-**Who sees what:** the builder sees `SPEC.md` (goals only). QA sees `.holdout/` (the exact results). You see both.
-`.holdout/` lives inside the project, because Codex's sandbox only writes there, but it's git-ignored. Keeping the builder out of it is an instruction, not a lock.
+Every agent message starts with a status header (Done / Now / Next / You), so you always know where you are.
+
+**Who sees what:** the builder sees `SPEC.md` (goals and rules). QA sees `.holdout/` (the exact results). You see both.
+`.holdout/` is git-ignored. Keeping the builder out of it is an instruction, not a lock.
 
 ## What's inside
 
@@ -43,20 +46,26 @@ GRILL (≤2 rounds) → ◆ MEETING 1 → SETUP → BUILD (slice per scenario) �
 | `.agents/skills/grilling` | [mattpocock/skills](https://github.com/mattpocock/skills) (MIT) | Interview with recommended answers |
 | `.agents/skills/verification-before-completion` | [obra/superpowers](https://github.com/obra/superpowers) (MIT) | No "done" without evidence |
 | `.agents/skills/frontend-design` | [anthropics/skills](https://github.com/anthropics/skills) (Apache-2.0) | A distinctive UI instead of the generic AI look |
-| `.agents/skills/demo` | this kit | Pitch, title screen, security check |
+| `.agents/skills/demo` | this kit | Security check, live URL, pitch, title screen |
 | `.codex/agents/qa.toml` | this kit | Fresh-context QA that never edits the app |
-| `app/` | create-next-app | Next.js 16 + Tailwind + Playwright, fixed seed data, `lib/ai.ts` falls back to saved responses |
+| `qa/` | this kit | Stack-neutral Playwright tests, run against `BASE_URL` (local or live) |
+| `app/` | create-next-app | **One option:** Next.js 16 + Tailwind, ready to run, with seed data and AI calls that fall back to saved responses. Replaced if the plan picks another stack. |
+
+## Before the event
+- Sign in to the hosting service the plan is likely to pick: `vercel login` (web frontends), `railway login` (Python or backend services), or Streamlit Community Cloud via GitHub.
+- In Codex, use **Full access** for the project, or approve the `gh`, `git push`, install, server and `npx playwright` prefixes once each.
 
 ## Your controls on the night
 - Grilling runs past 2 rounds → say "write the spec".
-- No commit for 25 min → ask "status?" and cut the slice.
+- No commit for 20 min → ask "status?" and cut the slice.
 - QA says ✅ but your own clicking fails → trust your clicking, and tighten that scenario.
 - During the build: don't prompt it. Work on the pitch.
 
 ## Won't build
 - **Slide deck:** demos are 2–3 min, and a live product beats slides.
+- **Fixed tech stack:** the problem decides. The Next.js template is only one option.
 - **PM as a subagent:** subagents return one combined answer and can't interview you, so grilling runs in the main thread.
 - **Builder and UI as subagents:** parallel writes conflict, and UI is a skill rather than a role.
 - **PRs per slice:** about 2–3 min each for a solo builder. Commits with `Closes #N` keep the trail. Use PRs only when 2+ people write code.
 - **Holdout folder outside the repo:** Codex's sandbox can't write there. A git-ignored `.holdout/` inside the repo works instead.
-- **Playwright MCP:** `@playwright/test` from the shell does the same job without extra config.
+- **Timer and nudges:** parked. It might be useful, but it's extra machinery for tonight.

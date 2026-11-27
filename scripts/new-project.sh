@@ -14,10 +14,10 @@ DEST="$HOME/Workspace/Projects/$NAME"
 echo "→ Copying kit to $DEST"
 mkdir -p "$DEST"
 # APFS clone copy (-c) makes node_modules near-instant; falls back to a normal copy.
-for item in AGENTS.md .agents .codex .gitignore app; do
+for item in AGENTS.md .agents .codex .gitignore app qa; do
   cp -Rc "$KIT/$item" "$DEST/" 2>/dev/null || cp -R "$KIT/$item" "$DEST/"
 done
-rm -rf "$DEST/app/.next" "$DEST/app/test-results" "$DEST/app/fixtures/ai/"*.json
+rm -rf "$DEST/app/.next" "$DEST/qa/test-results" "$DEST/app/fixtures/ai/"*.json
 
 mkdir -p "$DEST/.holdout"
 cat > "$DEST/.holdout/scenarios.md" <<'EOF'
@@ -30,9 +30,15 @@ cat > "$DEST/README.md" <<EOF
 
 _Built at a hackathon with coding agents. \$hack fills in what this is._
 
-## Run
+## Live
+<!-- \$hack adds the live URL after the first deploy -->
+
+## Run locally
+<!-- \$hack fills this in once the stack is chosen -->
+
+## Test
 \`\`\`bash
-cd app && npm run dev
+cd qa && BASE_URL=http://localhost:<port> npx playwright test
 \`\`\`
 
 ## Won't build
