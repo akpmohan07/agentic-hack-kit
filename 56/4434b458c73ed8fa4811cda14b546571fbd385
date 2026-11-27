@@ -1,0 +1,87 @@
+.codex/agents/qa.toml
+  s_825e504013eb13::t_0f28fe42bf256f 1-25
+.agents/skills/hack/SKILL.md
+  s_825e504013eb13::t_53abdb58f2d8d7 1-99
+.agents/skills/demo/SKILL.md
+  s_825e504013eb13::t_8adceef30cd01e 1-56
+.codex/config.toml
+  s_825e504013eb13::t_f9452f72697f5a 1-8
+scripts/new-project.sh
+  s_825e504013eb13::t_932e29d9d4a1e0 1-60
+AGENTS.md
+  s_825e504013eb13::t_c4e3cf898c57f7 1-34
+README.md
+  s_825e504013eb13::t_a37966bd769a66 3-4,6-15,17,19-22,24,26-33,35-36,38,40-62
+.agents/skills/frontend-design/LICENSE.txt
+  s_825e504013eb13::t_6e6fa06be66da8 1-177
+.agents/skills/frontend-design/SKILL.md
+  s_825e504013eb13::t_008333755a4e0b 1-71
+.agents/skills/grilling/LICENSE
+  s_825e504013eb13::t_a0b3df8769256e 1-21
+.agents/skills/grilling/SKILL.md
+  s_825e504013eb13::t_43b8a83b635855 1-30
+.agents/skills/verification-before-completion/LICENSE
+  s_825e504013eb13::t_f0a9314c94868a 1-21
+.agents/skills/verification-before-completion/SKILL.md
+  s_825e504013eb13::t_90349766cf0e82 1-120
+.gitignore
+  s_825e504013eb13::t_457f279d4e46fe 11
+app/.env.example
+  s_825e504013eb13::t_fa47c520e19457 1-5
+app/.gitignore
+  s_825e504013eb13::t_2c66a5cef9d687 1-44
+app/app/page.tsx
+  s_825e504013eb13::t_1bf9caa1f86c66 1-19
+app/data/seed.json
+  s_825e504013eb13::t_b6eb5969a7935d 1-20
+app/e2e/smoke.spec.ts
+  s_825e504013eb13::t_75f1f51455df9c 1-7
+app/lib/ai.ts
+  s_825e504013eb13::t_4cde77eedf1a6b 1-52
+app/lib/data.ts
+  s_825e504013eb13::t_d0ff2e44c9e4ec 1-7
+app/playwright.config.ts
+  s_825e504013eb13::t_ebd99214f99e5b 1-9
+app/AGENTS.md
+  s_825e504013eb13::t_d239be561e393d 1-9
+app/app/globals.css
+  s_825e504013eb13::t_0dfd3567ab55ae 1-26
+app/app/layout.tsx
+  s_825e504013eb13::t_fe673a2b18e6e9 1-29
+app/eslint.config.mjs
+  s_825e504013eb13::t_020253c153c649 1-18
+app/next.config.ts
+  s_825e504013eb13::t_5cdd47aa509359 1-17
+app/package-lock.json
+  s_825e504013eb13::t_98638ebd7333f8 1-6838
+app/package.json
+  s_825e504013eb13::t_efe9c42be83f07 1-27
+app/public/file.svg
+  s_825e504013eb13::t_ac3b6b61be5aaf 1
+app/public/globe.svg
+  s_825e504013eb13::t_4ed1b5b4dfe262 1
+app/public/next.svg
+  s_825e504013eb13::t_382e457966c339 1
+app/public/vercel.svg
+  s_825e504013eb13::t_de855f2d13cfce 1
+app/public/window.svg
+  s_825e504013eb13::t_2b267556193c38 1
+app/tsconfig.json
+  s_825e504013eb13::t_9e4eb9f92464c1 1-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "564434b458c73ed8fa4811cda14b546571fbd385",
+  "prompts": {},
+  "sessions": {
+    "s_825e504013eb13": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02f9554b-8c6a-4e42-a175-178cc32ed96c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mohankumar Muthusamy <akpmohan07@gmail.com>"
+    }
+  }
+}
