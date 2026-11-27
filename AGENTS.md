@@ -23,6 +23,7 @@ You are building a **demo-able prototype in about 2 hours**. A working demo beat
 5. **Small steps:** one vertical slice per scenario. Commit after each verified slice.
 6. **No hardcoding** results to pass a check. Build the general behaviour.
 7. **Next.js 16 differs from your training data.** Check `app/node_modules/next/dist/docs/` before using an API you're unsure of.
+8. **Offline-safe build:** never use `next/font/google` or other build-time downloads. For a custom font, save its `.woff2` in `app/app/fonts/` and use `next/font/local`.
 
 ## Git (pre-authorised for this repo)
 - Commit and push to `main` after each verified slice. No branches or PRs while working solo.
