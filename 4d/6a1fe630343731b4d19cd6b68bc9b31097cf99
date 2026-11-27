@@ -1,0 +1,31 @@
+AGENTS.md
+  s_825e504013eb13::t_d3c44dbbc58c7f 36-60
+.agents/skills/hack/SKILL.md
+  s_825e504013eb13::t_ddba59cbb16047 41-76
+.agents/skills/join/SKILL.md
+  s_825e504013eb13::t_278c695ad78c0a 1-53
+README.md
+  s_825e504013eb13::t_b27de082447ddf 54-75
+.claude/skills
+  s_825e504013eb13::t_0ce85ccb937fcc 1
+CLAUDE.md
+  s_825e504013eb13::t_1af7c3bf373fa3 1-6
+scripts/new-project.sh
+  s_825e504013eb13::t_0ab284406a8826 17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "4d6a1fe630343731b4d19cd6b68bc9b31097cf99",
+  "prompts": {},
+  "sessions": {
+    "s_825e504013eb13": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02f9554b-8c6a-4e42-a175-178cc32ed96c",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Mohankumar Muthusamy <akpmohan07@gmail.com>"
+    }
+  }
+}
