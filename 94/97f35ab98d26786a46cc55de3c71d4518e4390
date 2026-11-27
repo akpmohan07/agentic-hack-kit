@@ -1,0 +1,19 @@
+app/e2e/smoke.spec.ts
+  s_825e504013eb13::t_fc686edb6ae04f 3-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9497f35ab98d26786a46cc55de3c71d4518e4390",
+  "prompts": {},
+  "sessions": {
+    "s_825e504013eb13": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "02f9554b-8c6a-4e42-a175-178cc32ed96c",
+        "model": "unknown"
+      },
+      "human_author": "Mohankumar Muthusamy <akpmohan07@gmail.com>"
+    }
+  }
+}
